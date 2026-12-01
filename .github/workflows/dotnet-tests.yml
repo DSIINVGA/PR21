@@ -1,0 +1,35 @@
+name: Build and Run MSTest on Pull Request
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Start SQL Server LocalDB and create test database
+        shell: cmd
+        run: |
+          sqllocaldb start MSSQLLocalDB
+          sqlcmd -S "(localdb)\MSSQLLocalDB" -i "SQL\Create_StudentsDb_Test.sql"
+
+      - name: Restore NuGet packages
+        run: dotnet restore StudentsSolution.sln
+
+      - name: Build solution
+        run: dotnet build StudentsSolution.sln --configuration Release --no-restore
+
+      - name: Run all MSTest unit tests
+        run: dotnet test StudentsSolution.sln --configuration Release --no-build --verbosity normal
