@@ -29,5 +29,12 @@ namespace StudentsApp
             if (average >= 3.0) return "Успевающий";
             return "Неуспевающий";
         }
+
+        public static bool IsAtRisk(double average)
+        {
+            if (average < 2 || average > 5)
+                throw new ArgumentOutOfRangeException(nameof(average));
+            return average < 3.0;
+        }
     }
 }
