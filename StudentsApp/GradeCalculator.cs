@@ -35,7 +35,7 @@ namespace StudentsApp
             if (average < 2 || average > 5)
                 throw new ArgumentOutOfRangeException(nameof(average));
             if (average >= 5.0) return 50;
-            if (average > 4.5) return 25;   // намеренный дефект: должно быть >=
+            if (average >= 4.5) return 25;
             return 0;
         }
     }
