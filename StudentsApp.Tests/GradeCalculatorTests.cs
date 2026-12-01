@@ -55,5 +55,23 @@ namespace StudentsApp.Tests
         {
             Assert.ThrowsException<ArgumentOutOfRangeException>(() => GradeCalculator.GetStatus(1.5));
         }
+
+        [DataTestMethod]
+        [DataRow(5.0, 50)]
+        [DataRow(4.8, 25)]
+        [DataRow(4.5, 25)]   // граничное значение
+        [DataRow(4.49, 0)]
+        [DataRow(3.0, 0)]
+        public void GetScholarshipPercent_VariousAverages_ReturnsExpectedPercent(double avg, int expected)
+        {
+            Assert.AreEqual(expected, GradeCalculator.GetScholarshipPercent(avg));
+        }
+
+        [TestMethod]
+        public void GetScholarshipPercent_OutOfRange_ThrowsArgumentOutOfRangeException()
+        {
+            Assert.ThrowsException<ArgumentOutOfRangeException>(
+                () => GradeCalculator.GetScholarshipPercent(5.5));
+        }
     }
 }
