@@ -73,5 +73,13 @@ namespace StudentsApp.Tests
             Assert.ThrowsException<ArgumentOutOfRangeException>(
                 () => GradeCalculator.GetScholarshipPercent(5.5));
         }
+
+        [DataTestMethod]
+        [DataRow(2.5, true)]
+        [DataRow(3.0, false)]
+        public void IsAtRisk_VariousAverages_ReturnsExpectedResult(double avg, bool expected)
+        {
+            Assert.AreEqual(expected, GradeCalculator.IsAtRisk(avg));
+        }
     }
 }
