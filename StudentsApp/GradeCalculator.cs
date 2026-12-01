@@ -30,6 +30,15 @@ namespace StudentsApp
             return "Неуспевающий";
         }
 
+        public static int GetScholarshipPercent(double average)
+        {
+            if (average < 2 || average > 5)
+                throw new ArgumentOutOfRangeException(nameof(average));
+            if (average >= 5.0) return 50;
+            if (average >= 4.5) return 25;
+            return 0;
+        }
+
         public static bool IsAtRisk(double average)
         {
             if (average < 2 || average > 5)
